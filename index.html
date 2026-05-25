@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7-Day Diet Plan · 12 Months</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sage:    #3d7a5e;
+    --sage-lt: #e8f3ee;
+    --sage-md: #a8d4bc;
+    --cream:   #faf8f3;
+    --warm:    #f2ede3;
+    --sand:    #e0d8c8;
+    --text:    #2a2520;
+    --muted:   #7a7268;
+    --accent:  #c05e3a;
+    --accent-lt: #fdf0eb;
+    --radius:  12px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0 0 60px;
+  }
+
+  /* ─── Header ─── */
+  header {
+    background: var(--sage);
+    color: #fff;
+    padding: 48px 40px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.07);
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 120px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .header-inner { max-width: 860px; margin: 0 auto; position: relative; z-index: 1; }
+  header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+  }
+  header h1 em { font-style: italic; opacity: 0.85; }
+  header p {
+    font-size: 15px;
+    opacity: 0.8;
+    font-weight: 300;
+    max-width: 480px;
+  }
+
+  /* ─── Formula Banner ─── */
+  .banner {
+    max-width: 860px;
+    margin: 28px auto 0;
+    padding: 0 20px;
+  }
+  .banner-inner {
+    background: var(--accent-lt);
+    border: 1px solid #e8c5b5;
+    border-radius: var(--radius);
+    padding: 14px 20px;
+    font-size: 13.5px;
+    color: #8a3e22;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.55;
+  }
+  .banner-inner svg { flex-shrink: 0; margin-top: 2px; }
+  .banner-inner strong { font-weight: 500; }
+
+  /* ─── Main ─── */
+  main { max-width: 860px; margin: 0 auto; padding: 32px 20px 0; }
+
+  /* ─── Tabs ─── */
+  .tabs-wrap {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+    border-bottom: 1.5px solid var(--sand);
+    padding-bottom: 0;
+  }
+  .tab {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 9px 18px 11px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: var(--muted);
+    border-bottom: 2.5px solid transparent;
+    margin-bottom: -1.5px;
+    border-radius: 6px 6px 0 0;
+    transition: color 0.15s, border-color 0.15s, background 0.15s;
+    letter-spacing: 0.01em;
+  }
+  .tab:hover { color: var(--sage); background: var(--sage-lt); }
+  .tab.active {
+    color: var(--sage);
+    border-bottom-color: var(--sage);
+    background: var(--sage-lt);
+  }
+
+  /* ─── Day panel ─── */
+  .day-panel { display: none; animation: fadeIn 0.22s ease; }
+  .day-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  .day-note {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 20px;
+    padding-left: 2px;
+  }
+
+  /* ─── Meals grid ─── */
+  .meals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+  }
+
+  .meal-card {
+    background: #fff;
+    border: 1px solid var(--sand);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    transition: box-shadow 0.15s, transform 0.15s;
+  }
+  .meal-card:hover {
+    box-shadow: 0 4px 18px rgba(61,122,94,0.10);
+    transform: translateY(-2px);
+  }
+
+  .meal-slot {
+    font-size: 10.5px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--sage);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .meal-slot::before {
+    content: '';
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--sage);
+    flex-shrink: 0;
+  }
+
+  .meal-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .meal-items li {
+    font-size: 13.5px;
+    color: #3d3830;
+    line-height: 1.45;
+    padding-left: 13px;
+    position: relative;
+  }
+  .meal-items li::before {
+    content: '–';
+    position: absolute;
+    left: 0;
+    color: var(--sage-md);
+    font-weight: 500;
+  }
+
+  /* ─── Footer notes ─── */
+  .footer-notes {
+    margin-top: 32px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .note-card {
+    background: var(--warm);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.55;
+    border: 1px solid var(--sand);
+  }
+  .note-card strong {
+    display: block;
+    color: var(--text);
+    font-weight: 500;
+    margin-bottom: 4px;
+    font-size: 13.5px;
+  }
+
+  /* ─── General tips section ─── */
+  .tips-section {
+    margin-top: 36px;
+    background: var(--sage);
+    border-radius: var(--radius);
+    padding: 28px 28px 24px;
+    color: #fff;
+  }
+  .tips-section h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.35rem;
+    font-weight: 400;
+    margin-bottom: 16px;
+    opacity: 0.95;
+  }
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+  }
+  .tip {
+    background: rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: rgba(255,255,255,0.9);
+  }
+  .tip strong { display: block; color: #fff; margin-bottom: 3px; font-size: 13.5px; }
+
+  /* ─── Responsive ─── */
+  @media (max-width: 520px) {
+    header { padding: 36px 20px 30px; }
+    .tab { padding: 8px 12px 10px; font-size: 12px; }
+    .tips-section { padding: 22px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <h1>7-Day Diet Plan<br><em>for your 12-month-old</em></h1>
+    <p>A varied, balanced meal guide for baby's first year milestone — formula included.</p>
+  </div>
+</header>
+
+<div class="banner">
+  <div class="banner-inner">
+    <svg width="16" height="16" fill="none" stroke="#c05e3a" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+    <div><strong>Formula:</strong> 16–20 oz daily — offer at wake-up, before naps, and at bedtime. Avoid giving formula right before meals so solids stay the priority. Offer sips of water freely at each meal.</div>
+  </div>
+</div>
+
+<main>
+
+  <!-- Tabs -->
+  <div class="tabs-wrap" role="tablist" aria-label="Diet plan days">
+    <button class="tab active" role="tab" aria-selected="true"  aria-controls="day1" id="tab1">Day 1</button>
+    <button class="tab"        role="tab" aria-selected="false" aria-controls="day2" id="tab2">Day 2</button>
+    <button class="tab"        role="tab" aria-selected="false" aria-controls="day3" id="tab3">Day 3</button>
+    <button class="tab"        role="tab" aria-selected="false" aria-controls="day4" id="tab4">Day 4</button>
+    <button class="tab"        role="tab" aria-selected="false" aria-controls="day5" id="tab5">Day 5</button>
+    <button class="tab"        role="tab" aria-selected="false" aria-controls="day6" id="tab6">Day 6</button>
+    <button class="tab"        role="tab" aria-selected="false" aria-controls="day7" id="tab7">Day 7</button>
+  </div>
+
+  <!-- Day 1 -->
+  <div class="day-panel active" id="day1" role="tabpanel" aria-labelledby="tab1">
+    <p class="day-note">Classic intro day — familiar favorites to start the week.</p>
+    <div class="meals-grid">
+      <div class="meal-card">
+        <div class="meal-slot">Breakfast</div>
+        <ul class="meal-items">
+          <li>Scrambled egg (soft)</li>
+          <li>Toast soldiers with butter</li>
+          <li>Mashed banana</li>
+        </ul>
+      </div>
+      <div class="meal-card">
+        <div class="meal-slot">Morning Snack</div>
+        <ul class="meal-items">
+          <li>Whole-milk yogurt</li>
+          <li>Soft blueberries (halved)</li>
+        </ul>
+      </div>
+      <div class="meal-card">
+        <div class="meal-slot">Lunch</div>
+        <ul class="meal-items">
+          <li>Ground turkey with soft pasta</li>
+          <li>Steamed peas</li>
+          <li>Water</li>
+        </ul>
+      </div>
+      <div class="meal-card">
+        <div class="meal-slot">Afternoon Snack</div>
+        <ul class="meal-items">
+          <li>Cheddar cubes</li>
+          <li>Soft pear slices</li>
+        </ul>
+      </div>
+      <div class="meal-card">
+        <div class="meal-slot">Dinner</div>
+        <ul class="meal-items">
+          <li>Salmon flakes with mashed sweet potato</li>
+          <li>Steamed broccoli florets</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Day 2 -->
+  <div class="day-panel" id="day2" role="tabpanel" aria-labelledby="tab2">
+    <p class="day-note">Bean & grain focus — plant-based protein and fiber variety.</p>
+    <div class="meals-grid">
+      <div class="meal-card">
+        <div class="meal-slot">Breakfast</div>
+        <ul class="meal-items">
+          <li>Oatmeal with mashed berries</li>
+          <li>Soft banana pieces</li>
+        </ul>
+      </div>
+      <div class="meal-card">
+        <div class="meal-slot">Morning Snack</div>
+        <ul class="meal-items">
+          <li>Avocado on small toast squares</li>
+        </ul>
+      </div>
+      <div class="meal-card">
+        <div class="meal-slot">Lunch</div>
+        <ul class="meal-items">
+          <li>Lentil & vegetable soup (soft)</li>
+          <li>Small pita pieces</li>
+          <li>Water</li>
+        </ul>
+      </div>
+      <div class="meal-card">
+        <div class="meal-slot">Afternoon Snack</div>
+        <ul class="meal-items">
+          <li>Whole-milk yogurt</li>
+          <li>Soft mango cubes</li>
+        </ul>
+      </div>
+      <div class="meal-card">
+        <div class="meal-slot">Dinner</div>
+        <ul class="meal-items">
+          <li>Shredded chicken with rice</li>
+          <li>Soft-cooked zucchini</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Day 3 -->
+  <div class="day-panel" id="day3" role="tabpanel" aria-labelledby="tab3">
+    <p class="day-note">Fish & veggie day — omega-3s and a rainbow of vegetables.</p>
+    <div class="meals-grid">
+      <div class="meal-card">
+        <div class="meal-slot">Breakfast</div>
+        <ul class="meal-items">
+          <li>Mini pancakes (no added sugar)</li>
+          <li>Diced soft strawberries</li>
+        </ul>
+      </div>
+      <div class="meal-card">
+        <div class="meal-slot">Morning Snack</div>
+        <ul class="meal-items">
+          <li>Ricotta on soft bread</li>
+          <li>Sliced ripe peach</li>
+        </ul>
+      </div>
+      <div class="meal-card">
+        <div class="meal-slot">Lunch</div>
+        <ul class="meal-items">
+          <li>Cod fillet, flaked</li>
+          <li>Mashed potato & carrots</li>
+          <li>Water</li>
+        </ul>
+      </div>
+      <div class="meal-card">
+        <div class="meal-slot">Afternoon Snack</div>
+        <ul class="meal-items">
+          <li>Soft cubes of melon</li>
+          <li>Mozzarella pearls</li>
+        </ul>
+      </div>
+      <div class="meal-card">
+        <div class="meal-slot">Dinner</div>
+        <ul class="meal-items">
+          <li>Black bean & sweet potato mash</li>
+          <li>Soft tortilla strips</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Day 4 -->
+  <div class="day-panel" id="day4" role="tabpanel" aria-labelledby="tab4">
+    <p class="day-note">Finger food emphasis — great for developing self-feeding skills.</p>
+    <div class="meals-grid">
+      <div class="meal-card">
+        <div class="meal-slot">Breakfast</div>
+        <ul class="meal-items">
+          <li>Soft French toast strips</li>
+          <li>Diced kiwi</li>
+        </ul>
+      </div>
+      <div class="meal-card">
+        <div class="meal-slot">Morning Snack</div>
+        <ul class="meal-items">
+          <li>Whole-milk yogurt</li>
+          <li>Soft blueberries (halved)</li>
+        </ul>
+      </div>
+      <div class="meal-card">
+        <div class="meal-slot">Lunch</div>
+        <ul class="meal-items">
+          <li>Ground beef & veggie mix on rice</li>
+          <li>Soft cucumber spears</li>
+          <li>Water</li>
+        </ul>
+      </div>
+      <div class="meal-card">
+        <div class="meal-slot">Afternoon Snack</div>
+        <ul class="meal-items">
+          <li>Cooked pasta stars (plain)</li>
+          <li>Diced avocado</li>
+        </ul>
+      </div>
+      <div class="meal-card">
+        <div class="meal-slot">Dinner</div>
+        <ul class="meal-items">
+          <li>Chicken & butternut squash stew</li>
+          <li>Soft bread pieces</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Day 5 -->
+  <div class="day-panel" id="day5" role="tabpanel" aria-labelledby="tab5">
+    <p class="day-note">Iron-rich focus — important as formula intake gradually decreases.</p>
+    <div class="meals-grid">
+      <div class="meal-card">
+        <div class="meal-slot">Breakfast</div>
+        <ul class="meal-items">
+          <li>Iron-fortified cereal with whole milk</li>
+          <li>Mashed pear</li>
+        </ul>
+      </div>
+      <div class="meal-card">
+        <div class="meal-slot">Morning Snack</div>
+        <ul class="meal-items">
+          <li>Hummus on soft pita wedges</li>
+        </ul>
+      </div>
+      <div class="meal-card">
+        <div class="meal-slot">Lunch</div>
+        <ul class="meal-items">
+          <li>Lentil & spinach puree over rice</li>
+          <li>Water</li>
+        </ul>
+      </div>
+      <div class="meal-card">
+        <div class="meal-slot">Afternoon Snack</div>
+        <ul class="meal-items">
+          <li>Soft cheese cubes</li>
+          <li>Soft watermelon pieces</li>
+        </ul>
+      </div>
+      <div class="meal-card">
+        <div class="meal-slot">Dinner</div>
+        <ul class="meal-items">
+          <li>Ground lamb with soft-cooked green beans</li>
+          <li>Mashed potato</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Day 6 -->
+  <div class="day-panel" id="day6" role="tabpanel" aria-labelledby="tab6">
+    <p class="day-note">Dairy variety day — exploring different textures from the dairy group.</p>
+    <div class="meals-grid">
+      <div class="meal-card">
+        <div class="meal-slot">Breakfast</div>
+        <ul class="meal-items">
+          <li>Whole-milk yogurt with soft fruit</li>
+          <li>Oat puffs</li>
+        </ul>
+      </div>
+      <div class="meal-card">
+        <div class="meal-slot">Morning Snack</div>
+        <ul class="meal-items">
+          <li>Soft cooked apple (peeled)</li>
+          <li>Cheddar slice</li>
+        </ul>
+      </div>
+      <div class="meal-card">
+        <div class="meal-slot">Lunch</div>
+        <ul class="meal-items">
+          <li>Cheesy orzo with peas</li>
+          <li>Soft-cooked carrot rounds</li>
+          <li>Water</li>
+        </ul>
+      </div>
+      <div class="meal-card">
+        <div class="meal-slot">Afternoon Snack</div>
+        <ul class="meal-items">
+          <li>Banana pieces</li>
+          <li>Ricotta dip</li>
+        </ul>
+      </div>
+      <div class="meal-card">
+        <div class="meal-slot">Dinner</div>
+        <ul class="meal-items">
+          <li>Baked salmon with quinoa</li>
+          <li>Steamed broccolini</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Day 7 -->
+  <div class="day-panel" id="day7" role="tabpanel" aria-labelledby="tab7">
+    <p class="day-note">Variety wrap-up — a little of everything to round out the week.</p>
+    <div class="meals-grid">
+      <div class="meal-card">
+        <div class="meal-slot">Breakfast</div>
+        <ul class="meal-items">
+          <li>Soft boiled egg (halved)</li>
+          <li>Toast with mashed avocado</li>
+          <li>Diced mango</li>
+        </ul>
+      </div>
+      <div class="meal-card">
+        <div class="meal-slot">Morning Snack</div>
+        <ul class="meal-items">
+          <li>Whole-milk yogurt</li>
+          <li>Soft raspberries</li>
+        </ul>
+      </div>
+      <div class="meal-card">
+        <div class="meal-slot">Lunch</div>
+        <ul class="meal-items">
+          <li>Chicken & sweet potato soup</li>
+          <li>Soft bread cubes</li>
+          <li>Water</li>
+        </ul>
+      </div>
+      <div class="meal-card">
+        <div class="meal-slot">Afternoon Snack</div>
+        <ul class="meal-items">
+          <li>Mini quesadilla strips (cheese)</li>
+          <li>Diced soft pear</li>
+        </ul>
+      </div>
+      <div class="meal-card">
+        <div class="meal-slot">Dinner</div>
+        <ul class="meal-items">
+          <li>Turkey meatballs (small & soft)</li>
+          <li>Pasta with mild tomato sauce</li>
+          <li>Peas</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- General tips -->
+  <div class="tips-section">
+    <h2>General Guidelines</h2>
+    <div class="tips-grid">
+      <div class="tip"><strong>Portion size</strong>About 1–2 tbsp per food item per sitting is normal. Appetites vary day to day.</div>
+      <div class="tip"><strong>Textures</strong>All food should be soft enough to mash between two fingers. Cut into ¼-inch pieces or smaller.</div>
+      <div class="tip"><strong>Choking hazards</strong>Avoid whole grapes, raw hard carrots, whole nuts, popcorn, and large chunks of any food.</div>
+      <div class="tip"><strong>No honey</strong>Honey is unsafe under 12 months and should be introduced cautiously even after. Avoid added salt and sugar.</div>
+      <div class="tip"><strong>Iron matters</strong>Prioritize iron-rich foods (meat, lentils, fortified cereals) daily as formula decreases.</div>
+      <div class="tip"><strong>See your pediatrician</strong>Always consult your doctor about your child's specific growth and nutrition needs.</div>
+    </div>
+  </div>
+
+  <!-- Footer notes -->
+  <div class="footer-notes">
+    <div class="note-card"><strong>Formula timing</strong>Offer at wake-up, before naps, and at bedtime — not right before meals.</div>
+    <div class="note-card"><strong>Transitioning</strong>Most pediatricians recommend moving off formula between 12–18 months, replacing it with whole cow's milk.</div>
+    <div class="note-card"><strong>Water</strong>4–6 oz of water per day is fine at this age. Offer sips freely at mealtimes.</div>
+    <div class="note-card"><strong>Juice</strong>Limit 100% fruit juice to no more than 4 oz/day. Avoid sugary drinks entirely.</div>
+  </div>
+
+</main>
+
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.day-panel');
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+      panels.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+      panels[i].classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
